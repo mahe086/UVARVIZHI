@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UVARவிழி — Coastal Groundwater Salinity & Intrusion Monitor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/digital-twin.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">U</div>
+      <div class="brand-text">
+        <h1>UVARவிழி</h1>
+        <p class="tagline">Detect Early. Protect Groundwater. Preserve Agriculture.</p>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <button id="lang-toggle-btn" class="dt-btn" type="button" aria-label="Toggle language">தமிழ் / EN</button>
+      <span class="sim-badge" title="All readings and locations are software-simulated">SIMULATED PROTOTYPE</span>
+      <select id="farm-selector" class="farm-selector" aria-label="Select synthetic demo farm">
+        <option value="FARM_001">Coastal Demo Farm (Nagapattinam — Paddy)</option>
+        <option value="FARM_002">Vedaranyam Coconut Grove (Nagapattinam — Coconut)</option>
+        <option value="FARM_003">Cuddalore Delta Plot (Cuddalore — Sugarcane)</option>
+        <option value="FARM_004">Ramanathapuram Coastal Well (Ramanathapuram — Groundnut)</option>
+      </select>
+      <button id="hw-report-btn" class="dt-btn dt-btn-primary" type="button">Hardware Report</button>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Primary sections">
+    <button class="nav-btn active" data-section="digital-twin">Simulator</button>
+    <button class="nav-btn" data-section="analytics">Analytics</button>
+    <button class="nav-btn" data-section="community-map">Community Map</button>
+    <button class="nav-btn" data-section="cropshield">CropShield</button>
+  </nav>
+
+  <main class="app-main">
+    <!-- Status Banner -->
+    <section class="status-strip" aria-label="Current farm summary">
+      <div class="status-item">
+        <span class="status-label">Farm</span>
+        <strong id="summary-farm-name">Coastal Demo Farm</strong>
+      </div>
+      <div class="status-item">
+        <span class="status-label">EC (Simulated)</span>
+        <strong id="summary-ec">1.20 mS/cm</strong>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Groundwater Level</span>
+        <strong id="summary-gw-level">4.50 m</strong>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Intrusion Risk</span>
+        <strong id="summary-risk" class="risk-pill risk-moderate">Moderate</strong>
+      </div>
+    </section>
+
+    <!-- Section 1: Simulator -->
+    <section id="section-digital-twin" class="panel active">
+      <div class="panel-header">
+        <div>
+          <h2>Simulator</h2>
+          <p class="panel-subtitle">Conceptual cross-section of aquifer, saline wedge, and 3-node probe (Simulated)</p>
+        </div>
+        <span class="badge-simulated">SIMULATED</span>
+      </div>
+      <div id="digital-twin-mount" class="placeholder-box"></div>
+    </section>
+
+    <!-- Section 2: Analytics (Merged Sensor Station + Analytics) -->
+    <section id="section-analytics" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Analytics &amp; Sensor Telemetry</h2>
+          <p class="panel-subtitle">3-node ESP32 telemetry, historical simulated readings, and trend projections</p>
+        </div>
+        <span class="badge-simulated">SIMULATED</span>
+      </div>
+      <div id="sensor-station-mount" style="margin-bottom:1.25rem;"></div>
+      <div id="analytics-mount"></div>
+    </section>
+
+    <!-- Section 3: Community Map -->
+    <section id="section-community-map" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Coastal Community Map</h2>
+          <p class="panel-subtitle">Synthetic demonstration farms across coastal Tamil Nadu</p>
+        </div>
+        <span class="badge-simulated">SYNTHETIC DATA</span>
+      </div>
+      <div id="community-map-mount" class="placeholder-box"></div>
+    </section>
+
+    <!-- Section 4: CropShield (Merged CropShield + Uzhavan Voice) -->
+    <section id="section-cropshield" class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>CropShield &amp; Uzhavan Voice</h2>
+          <p class="panel-subtitle">Crop-specific irrigation guidance, crop suggestions, and voice alerts</p>
+        </div>
+        <span class="badge-simulated">ADVISORY</span>
+      </div>
+      <div class="cropshield-grid">
+        <div id="cropshield-mount"></div>
+        <div id="voice-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>UVARவிழி</p>
+  </footer>
+
+  <!-- Single-Page Real Hardware Report Modal -->
+  <div id="hw-report-modal" style="display:none;position:fixed;inset:0;background:rgba(4,12,22,0.88);z-index:2000;overflow-y:auto;padding:1.5rem;">
+    <div style="max-width:860px;margin:0 auto;background:var(--navy-card);border:1px solid var(--cyan);border-radius:12px;padding:1.5rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:0.75rem;margin-bottom:1rem;">
+        <div>
+          <h2 style="font-size:1.2rem;">Real Hardware Sensor Station Report (FEM / ESP32)</h2>
+          <p style="font-size:0.82rem;color:var(--muted);">Single-page hardware telemetry report — awaiting physical hardware connection</p>
+        </div>
+        <button id="hw-report-close" class="dt-btn" type="button">Close</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.85rem;margin-bottom:1rem;">
+        <div class="status-item"><span class="status-label">Hardware Status</span><strong>null (Not Connected)</strong></div>
+        <div class="status-item"><span class="status-label">Measured EC</span><strong>null mS/cm</strong></div>
+        <div class="status-item"><span class="status-label">Groundwater Level</span><strong>null m</strong></div>
+        <div class="status-item"><span class="status-label">Water Temperature</span><strong>null °C</strong></div>
+        <div class="status-item"><span class="status-label">NODE-1 / NODE-2 / NODE-3</span><strong>null / null / null</strong></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
+        <div class="status-item">
+          <span class="status-label">Possible Crops for Measured Salinity</span>
+          <p style="font-size:0.86rem;color:var(--white);margin-top:0.35rem;">
+            <strong>null</strong> — Connect hardware to evaluate live EC. Once connected: Low EC supports Paddy, Banana, Groundnut; Moderate EC suits Coconut, Cotton, Maize; High EC requires salt-tolerant varieties.
+          </p>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Possible Ways to Correct Salinity</span>
+          <p style="font-size:0.86rem;color:var(--white);margin-top:0.35rem;">
+            1. Improve subsurface/surface drainage.<br/>
+            2. Leach root-zone salts using fresher irrigation water.<br/>
+            3. Blend borewell water with rainwater/canal water.<br/>
+            4. Apply organic matter or gypsum based on lab soil tests.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/risk-engine.js"></script>
+  <script src="js/sensor.js"></script>
+  <script src="js/digital-twin.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/cropshield.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+.dt-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dt-scene-card {
+  position: relative;
+  background: #061525;
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dt-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dt-sim-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(7, 27, 46, 0.85);
+  color: var(--cyan);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+}
+
+.dt-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  background: rgba(7, 27, 46, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.dt-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dt-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--navy-light);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dt-btn:hover {
+  background: rgba(34, 211, 238, 0.16);
+}
+
+.dt-btn-primary {
+  background: var(--emerald);
+  color: var(--navy);
+  border-color: var(--emerald);
+}
+
+.dt-btn-primary:hover {
+  background: #0ea572;
+}
+
+.dt-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dt-slider-group label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.dt-slider-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--cyan);
+}
+
+.dt-disclaimer {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
